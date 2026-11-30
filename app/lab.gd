@@ -24,7 +24,7 @@ var _screen_mat: ShaderMaterial
 var _fade := 1.0
 var _rng := RandomNumberGenerator.new()
 var _table_xz := Vector2.ZERO
-var _arm: RobotArm
+var _arm: BenchArm
 var _presence: Presence
 var _spill_mat: StandardMaterial3D
 
@@ -68,7 +68,7 @@ func build(table_xz: Vector2) -> void:
 	_ceiling_bars()
 	_seal()
 	_spawn_props()
-	_arm = RobotArm.new()
+	_arm = BenchArm.new()
 	_arm.name = "RobotArm"
 	_arm.position = Vector3(3.5, 0.9475, -4.0)
 	add_child(_arm)
