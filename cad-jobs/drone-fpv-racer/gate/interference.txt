@@ -1,0 +1,15 @@
+PropSet vs TopPlate: contains() failed: No module named 'rtree'
+PropSet vs AntennaMount: contains() failed: No module named 'rtree'
+PropSet vs CameraPlateL: contains() failed: No module named 'rtree'
+PropSet vs CameraPlateR: contains() failed: No module named 'rtree'
+PropSet contains 0/6000 surface samples of BottomPlate
+PropSet vs MotorSet: contains() failed: No module named 'rtree'
+MotorSet contains 0/6000 surface samples of BottomPlate
+StandoffSet contains 0/6000 surface samples of TopPlate
+StandoffSet contains 0/6000 surface samples of BottomPlate
+StandoffSet vs CameraPlateL: contains() failed: No module named 'rtree'
+StandoffSet vs CameraPlateR: contains() failed: No module named 'rtree'
+AntennaMount contains 0/6000 surface samples of BottomPlate
+AntennaMount vs TopPlate: contains() failed: No module named 'rtree'
+CameraPlateL contains 0/6000 surface samples of BottomPlate
+CameraPlateR contains 0/6000 surface samples of BottomPlate

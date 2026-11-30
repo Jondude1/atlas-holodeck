@@ -1,0 +1,78 @@
+{
+ "name": "FPV Racing Drone — 5 inch (printable frame)",
+ "units": "in",
+ "true_dims_in": [
+  11.125,
+  7.306,
+  1.718
+ ],
+ "dims_note": "Overall assembled envelope incl. props and antenna-tube tips; frame plates alone are ~7.3 in across the arm pads. Datum = stack-pattern centre.",
+ "frame": "CAD Z-up, model sits on z=0 centred on x=y=0; GLB nodes are glTF Y-up metres (x, y, z)cad -> (x, z, -y)",
+ "parts": [
+  {
+   "name": "BottomPlate",
+   "dims_in": [
+    7.306,
+    7.306,
+    0.197
+   ]
+  },
+  {
+   "name": "TopPlate",
+   "dims_in": [
+    1.969,
+    3.74,
+    0.118
+   ]
+  },
+  {
+   "name": "CameraPlateL",
+   "dims_in": [
+    0.591,
+    1.181,
+    0.906
+   ]
+  },
+  {
+   "name": "CameraPlateR",
+   "dims_in": [
+    0.591,
+    1.181,
+    0.906
+   ]
+  },
+  {
+   "name": "AntennaMount",
+   "dims_in": [
+    1.378,
+    1.497,
+    1.561
+   ]
+  },
+  {
+   "name": "StandoffSet",
+   "dims_in": [
+    1.713,
+    2.648,
+    0.984
+   ]
+  },
+  {
+   "name": "MotorSet",
+   "dims_in": [
+    7.227,
+    7.227,
+    1.26
+   ]
+  },
+  {
+   "name": "PropSet",
+   "dims_in": [
+    11.125,
+    6.754,
+    0.157
+   ]
+  }
+ ],
+ "checks": "trimesh/numpy on SolidCraft assembled-pose STLs: wheelbase motor-centre to motor-centre 220.00 mm (target 220); prop disc diameter 127.00 mm (target 127); min adjacent prop gap 28.56 mm (target >20); overall 282.6 x 185.6 x 43.6 mm = 11.12 x 7.31 x 1.72 in. See gate/ for per-part watertight/volume checks."
+}
