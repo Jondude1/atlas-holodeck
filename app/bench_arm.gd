@@ -26,42 +26,41 @@ func _ready() -> void:
 	_model.rotation.y = PI
 	_model.scale = Vector3.ONE * MODEL_SCALE
 	add_child(_model)
-	var body := StandardMaterial3D.new()
-	body.albedo_color = Color(0.42, 0.46, 0.52)
-	body.metallic = 0.7
-	body.roughness = 0.35
-	body.emission_enabled = true
-	body.emission = Color(0.22, 0.48, 0.62)
-	body.emission_energy_multiplier = 0.35
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.20, 0.22, 0.26)
-	dark.metallic = 0.7
-	dark.roughness = 0.45
-	dark.emission_enabled = true
-	dark.emission = Color(0.22, 0.48, 0.62)
-	dark.emission_energy_multiplier = 0.18
-	var accent := StandardMaterial3D.new()
-	accent.albedo_color = Color(0.10, 0.15, 0.19)
-	accent.metallic = 0.6
-	accent.roughness = 0.35
-	accent.emission_enabled = true
-	accent.emission = Color(0.35, 0.85, 1.0)
-	accent.emission_energy_multiplier = 0.55
-	_dress(_model, body, dark, accent)
+	# Jon 2026-11-30: this corner is barely lit (the 3 lights live over the table),
+	# so lit finishes go black and flat ones go blob. What reads here is controlled
+	# self-illumination WITH part separation: the bench GLB keeps the 8 real parts,
+	# each emissive in the lab's cyan family but alternating brightness up the chain
+	# so every joint reads — dark base, mid links, darker links between, bright eye.
+	var dark := _glow(Color(0.10, 0.16, 0.22), 0.50)
+	var mid := _glow(Color(0.25, 0.50, 0.65), 0.55)
+	var deep := _glow(Color(0.15, 0.32, 0.44), 0.55)
+	var eye := _glow(Color(0.40, 0.90, 1.0), 0.85)
+	var mats := {
+		"Base": dark, "ControlBox": dark,
+		"Shoulder": mid, "UpperArm": deep, "Elbow": mid,
+		"Forearm": deep, "Wrist": mid, "SensorHead": eye,
+	}
+	_dress(_model, mats, mid)
 
-func _dress(n: Node, body: Material, dark: Material, accent: Material) -> void:
+func _glow(tint: Color, energy: float) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tint * 1.35
+	m.metallic = 0.2
+	m.roughness = 0.5
+	m.emission_enabled = true
+	m.emission = tint
+	m.emission_energy_multiplier = energy
+	return m
+
+func _dress(n: Node, mats: Dictionary, fallback: Material) -> void:
 	if n is MeshInstance3D:
 		var mi := n as MeshInstance3D
-		var mat := body
-		if n.name == "Base" or n.name == "ControlBox":
-			mat = dark
-		elif n.name == "SensorHead":
-			mat = accent
+		var mat: Material = mats.get(n.name, fallback)
 		if mi.mesh:
 			for s in mi.mesh.get_surface_count():
 				mi.set_surface_override_material(s, mat)
 	for c in n.get_children():
-		_dress(c, body, dark, accent)
+		_dress(c, mats, fallback)
 
 func poke(hand: Node3D = null) -> void:
 	if _poke_cd > 0.0 or _cur_name == "sulk":
