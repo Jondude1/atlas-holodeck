@@ -42,6 +42,16 @@ var _right: XRController3D
 var _vel := Vector2.ZERO
 var _turn_armed := true
 var _turn_cd := 0.0
+var _blink: Node = null          # Blink (camera fade), bound by main.gd
+
+# Hand-tracking teleport (BRIEF-hand-tracking §5): a target a short slide away
+# from an obstacle edge may be pushed out to the nearest legal point.
+const TELEPORT_SLIDE := 0.35
+# Head-in-geometry fade heights: leaning OVER the table (head above its top)
+# is normal work and must not trigger; only a head below the obstacle's top
+# while its XZ is inside the footprint counts as inside the geometry.
+const BLOCK_TOP_Y := 0.98        # table top 0.951 / bench slabs 0.9475 + margin
+const PAD_TOP_Y := 1.86          # suit on its pad ≈ 1.78 + 0.08
 
 func setup(origin: XROrigin3D, cam: XRCamera3D, left: XRController3D, right: XRController3D) -> void:
 	_origin = origin
@@ -49,6 +59,9 @@ func setup(origin: XROrigin3D, cam: XRCamera3D, left: XRController3D, right: XRC
 	_left = left
 	_right = right
 	set_process(true)
+
+func bind_blink(b: Node) -> void:
+	_blink = b
 
 func _process(dt: float) -> void:
 	if _origin == null or _cam == null:
@@ -77,6 +90,11 @@ func _process(dt: float) -> void:
 			_turn_cd = TURN_CD
 		elif absf(tx) < TURN_REARM:
 			_turn_armed = true
+	# --- physical walking guard: real steps are never blocked, but a head that
+	# ends up inside the furniture fades the view out until it is back in free
+	# space (same AREAS/BLOCKS/PADS model as stick movement and teleport).
+	if _blink and _blink.has_method("set_hold"):
+		_blink.set_hold(1.0 if head_blocked() else 0.0)
 
 func _claimed(hand: XRController3D) -> bool:
 	return hand.has_method("stick_claimed") and bool(hand.call("stick_claimed"))
@@ -100,6 +118,46 @@ func apply_move(delta: Vector3) -> void:
 	target = _push_out(target)
 	var applied := target - head
 	_origin.global_position += Vector3(applied.x, 0, applied.y)
+
+## True when the body point may stand at p (the walking rules, shared by teleport).
+func can_stand(p: Vector2) -> bool:
+	return _free(p)
+
+## Resolve a teleport aim point to a legal landing point: the point itself when
+## free, else the pushed-out point when it lands within TELEPORT_SLIDE and is
+## free after the push; null when there is no legal landing near the aim.
+func teleport_target(p: Vector2) -> Variant:
+	if _free(p):
+		return p
+	var q := _push_out(p)
+	if q.distance_to(p) > TELEPORT_SLIDE:
+		return null
+	if q != p:
+		# _push_out lands exactly on the obstacle boundary, where float
+		# rounding can still test as inside; step 2 mm past it before judging.
+		q += (q - p).normalized() * 0.002
+	return q if _free(q) else null
+
+## One-step origin shift so the head lands on p. The caller wraps this in the
+## blink fade; the landing point only is validated, never the path.
+func teleport_to(p: Vector2) -> void:
+	var head := head_xz()
+	_origin.global_position += Vector3(p.x - head.x, 0, p.y - head.y)
+
+## Height-aware head-in-geometry test for physical walking: the head's XZ is
+## inside an obstacle footprint AND the head is below that obstacle's top.
+func head_blocked() -> bool:
+	var hp := _cam.global_position
+	var xz := Vector2(hp.x, hp.z)
+	if hp.y < BLOCK_TOP_Y:
+		for b in BLOCKS:
+			if xz.x > b[0] and xz.x < b[2] and xz.y > b[1] and xz.y < b[3]:
+				return true
+	if hp.y < PAD_TOP_Y:
+		for c in PADS:
+			if xz.distance_to(Vector2(c[0], c[1])) < c[2]:
+				return true
+	return false
 
 ## Rotate the world around the head: the camera's world position is invariant.
 func apply_turn(angle: float) -> void:
