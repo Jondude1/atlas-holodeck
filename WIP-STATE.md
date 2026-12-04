@@ -1,4 +1,29 @@
-# WIP-STATE — Atlas Holodeck (updated 2026-12-04 12:40 ET)
+# WIP-STATE — Atlas Holodeck (updated 2026-12-04 16:30 ET)
+
+## TV BRIDGE DEPLOYED TO NEXUS — DONE 2026-12-04 (Helios), one Jon-sudo step left
+- tools/jellyfin_bridge.py now runs on Nexus as systemd USER unit
+  `holodeck-jellyfin-bridge` (enabled, Linger=yes): code + secret cfg
+  (chmod 600, Nexus only, never in repo) in ~/jellyfin-bridge/, cache
+  ~/jellyfin-bridge/cache, binds 0.0.0.0:8791, reaches Jellyfin direct
+  at 100.67.98.121:8096 (Athena tailnet) — no proxy env. Nexus ffmpeg
+  has libtheora+libvorbis. No app or bridge code changed.
+- VERIFIED LIVE: /jf/health ok; libraries = Movies / Playlists /
+  TV Shows; Movies = 28 items; poster = real JPEG; a real movie
+  transcoded to ready and served video/ogg (OggS, theora) via the
+  tailnet route; bridge_smoke.py PASS (full contract vs real Jellyfin);
+  tv_test.gd PASS. The 15 s verification transcode was deleted from
+  the Nexus cache afterwards so no item is cache-poisoned.
+- BLOCKER (in-headset LAN only): Nexus ufw has NO 8791 rule — from
+  Athena, 192.168.4.51:8791 times out while :8765 answers 200 (8765 is
+  allowed from 192.168.4.0/22 + 100.64.0.0/10). Fix = Jon runs on Nexus:
+  sudo ufw allow from 192.168.4.0/22 to any port 8791 proto tcp
+  comment 'Holodeck Jellyfin bridge LAN' (plus the 100.64.0.0/10 twin
+  for travel). No passwordless sudo exists for the agent on Nexus.
+- tv_play_test.gd: its two real-time-rate checks FAIL in this sandbox
+  (playback advances ~0.39 s in 2 s under llvmpipe/dummy audio; decode,
+  texture 854x426, and state machine all fine). Not a deploy
+  regression — zero code changed; on-device playback remains the
+  headset check once the ufw rule lands.
 
 ## HAND TRACKING PHASE 1 — BUILT + GATED 2026-12-04 (Helios, per BRIEF-hand-tracking.md)
 Jon's calls: controller-free hands, occlusion both ways, point-and-pinch teleport +
