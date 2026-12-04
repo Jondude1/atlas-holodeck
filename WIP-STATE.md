@@ -51,7 +51,12 @@ physical walking, best achievable quality on Quest 2.
   table-tap (hand.gd's position test also runs in hand mode — its node follows
   the same aim pose). Quest system setting: hand tracking must be ON (and its
   high-fidelity mode where offered) — the app cannot flip it.
-- APK: builds/AtlasHolodeck-v2.3.apk (see export entry below).
+- APK: builds/AtlasHolodeck-v2.3.apk EXPORTED 2026-12-04 (97,238,517 B). All
+  gates verified on the artifact: _cl_ = --xr_mode_openxr ✓, libopenxr_loader.so
+  ✓, RECORD_AUDIO ✓, package com.jondude.holodeck ✓, signer SHA-256
+  d38ad989…e6e7 ✓ (installs over v2.2), and the manifest now declares the
+  oculus.software.handtracking uses-feature (the preset change, in the built
+  APK — not just the cfg). Awaiting Jon's on-device hand-tracking test.
 
 ## ITERATE ROUND 7 — P6 BUDGET RE-CHECK / STAND-DOWN: DONE 2026-11-25 (Helios)
 - No STOP file, no live lock, no foreign app/ changes at start.
