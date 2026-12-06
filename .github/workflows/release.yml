@@ -1,7 +1,7 @@
 name: Build & release APK
 
 # Every push to main builds a signed Quest APK and publishes it as a GitHub Release.
-# Versions continue from Jon's hand builds (up to v2.2): v2.3, v2.4, ... The in-headset updater (app/updater.gd) reads
+# Versions continue from Jon's hand builds (up to v2.3): v2.4, v2.5, ... The in-headset updater (app/updater.gd) reads
 # releases/latest and installs it.
 # Pull requests and manual runs build and verify the APK (downloadable as a run artifact) but publish nothing.
 on:
@@ -79,11 +79,11 @@ jobs:
       - name: Stamp version (2.<n>, one past the latest release and past Jon's hand builds)
         env:
           GH_TOKEN: ${{ github.token }}
-          HAND_BUILDS_UP_TO: "2"
+          HAND_BUILDS_UP_TO: "3"
         run: |
           LAST="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)"
           case "$LAST" in v2.*) PREV="${LAST##*.}" ;; *) PREV=0 ;; esac
-          # Never reuse a number a hand-uploaded build already has (Drive builds reached v2.2 on Nov 26).
+          # Never reuse a number a hand-uploaded build already has (Drive builds reached v2.3 on Dec 5).
           if [ "$PREV" -lt "$HAND_BUILDS_UP_TO" ]; then PREV="$HAND_BUILDS_UP_TO"; fi
           N=$((PREV + 1))
           VER="2.${N}"
