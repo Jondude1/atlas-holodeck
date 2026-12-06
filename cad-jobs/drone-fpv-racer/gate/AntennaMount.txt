@@ -1,0 +1,16 @@
+=== verify_model v2: /work/builder-brain/jobs/fpv-drone/AntennaMount.stl  (profile=functional)
+triangles: 92044   volume: 11817.46 mm3
+[PASS] watertight: True
+[PASS] volume-valid (is_volume): True
+[PASS] winding consistent: True
+[PASS] bodies: 1 (single solid)
+[PASS] bbox [35.0, 38.04, 39.65] mm within 230 mm preferred envelope
+[PASS] min wall estimate (1st-pct inward-ray chord): 2.10 mm (FAIL < 0.85, WARN < 1.26; ray hit fraction 1.00)
+[PASS] overhang >45deg from vertical (axis=z): 0.52% of surface area (36.71 mm2 of 7067.37 mm2, 494 faces; bed-contact excluded)
+[PASS] layer audit: no floating islands (198 layers @ 0.2 mm)
+[PASS] layer audit: worst unsupported span 4.25 mm <= 10.0 mm
+[PASS] layer audit: no sub-1.26 mm thin components
+[PASS] Gate C bodies: declared 1, measured 1.0 (delta 0.0, tol 0)
+[PASS] Gate C volume_pct: declared 11817.42, measured 11817.456 (delta 0.0, tol 1.0)
+VERDICT: PASS
+

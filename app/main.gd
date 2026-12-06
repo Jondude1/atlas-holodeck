@@ -101,6 +101,20 @@ func _ready() -> void:
 	rig.name = "LocoRig"
 	add_child(rig)
 	rig.setup($XROrigin3D, $XROrigin3D/XRCamera3D, $XROrigin3D/LeftHand, $XROrigin3D/RightHand)
+	# Hand tracking (BRIEF-hand-tracking): a camera blink quad (teleport fade +
+	# head-in-geometry fade for physical walking), and one TrackedHand proxy per
+	# side. The proxies stay inert until the runtime reports bare-hand tracking;
+	# the controllers keep working and take over when picked up.
+	var blink := Blink.new()
+	blink.name = "Blink"
+	$XROrigin3D/XRCamera3D.add_child(blink)
+	rig.bind_blink(blink)
+	for side in ["left", "right"]:
+		var th := TrackedHand.new()
+		th.name = "TrackedHand" + side.capitalize()
+		$XROrigin3D.add_child(th)
+		var ctrl: Node3D = $XROrigin3D/LeftHand if side == "left" else $XROrigin3D/RightHand
+		th.setup(side, $XROrigin3D, rig, ctrl.get_node_or_null("Marker"), ctrl.get_node_or_null("Laser"))
 	var print_flow := PrintFlow.new()          # confirmation-gated send-to-print (dry run only in this build)
 	print_flow.name = "PrintFlow"
 	add_child(print_flow)

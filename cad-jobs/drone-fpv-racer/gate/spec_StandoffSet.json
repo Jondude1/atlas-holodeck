@@ -1,0 +1,6 @@
+{
+ "name": "StandoffSet",
+ "volume_mm3": 2503.46,
+ "volume_tolerance_pct": 1.0,
+ "expected_bodies": 6
+}

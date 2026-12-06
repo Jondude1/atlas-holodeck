@@ -1,0 +1,16 @@
+=== verify_model v2: /work/builder-brain/jobs/fpv-drone/PropSet.stl  (profile=functional)
+triangles: 42638   volume: 13444.66 mm3
+[PASS] watertight: True
+[PASS] volume-valid (is_volume): True
+[PASS] winding consistent: True
+[WARN] bodies: 4 (multi-body — OK only if intended)
+[FAIL] bbox [282.56, 171.56, 4.0] mm exceeds 240 mm envelope on 1 axis/axes
+[PASS] min wall estimate (1st-pct inward-ray chord): 2.00 mm (FAIL < 0.85, WARN < 1.26; ray hit fraction 1.00)
+[FAIL] overhang >45deg from vertical (axis=z): 35.64% of surface area (5284.19 mm2 of 14827.15 mm2, 3348 faces; bed-contact excluded)
+[PASS] layer audit: no floating islands (20 layers @ 0.2 mm)
+[FAIL] layer audit: worst unsupported span 127.0 mm > 20.0 mm FAIL (functional profile)
+[PASS] layer audit: no sub-1.26 mm thin components
+[PASS] Gate C bodies: declared 4, measured 4.0 (delta 0.0, tol 0)
+[PASS] Gate C volume_pct: declared 13445.58, measured 13444.663 (delta 0.007, tol 1.0)
+VERDICT: FAIL
+

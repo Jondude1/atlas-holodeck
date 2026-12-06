@@ -1,0 +1,16 @@
+=== verify_model v2: /work/builder-brain/jobs/fpv-drone/StandoffSet.stl  (profile=functional)
+triangles: 198998   volume: 2502.13 mm3
+[PASS] watertight: True
+[PASS] volume-valid (is_volume): True
+[PASS] winding consistent: True
+[WARN] bodies: 6 (multi-body — OK only if intended)
+[PASS] bbox [43.5, 67.25, 25.0] mm within 230 mm preferred envelope
+[WARN] min wall estimate (1st-pct inward-ray chord): 1.25 mm (FAIL < 0.85, WARN < 1.26; ray hit fraction 1.00)
+[PASS] overhang >45deg from vertical (axis=z): 0.00% of surface area (0.0 mm2 of 4203.98 mm2, 0 faces; bed-contact excluded)
+[PASS] layer audit: no floating islands (125 layers @ 0.2 mm)
+[PASS] layer audit: worst unsupported span 0.0 mm <= 10.0 mm
+[PASS] layer audit: no sub-1.26 mm thin components
+[PASS] Gate C bodies: declared 6, measured 6.0 (delta 0.0, tol 0)
+[PASS] Gate C volume_pct: declared 2503.46, measured 2502.132 (delta 0.053, tol 1.0)
+VERDICT: WARN
+

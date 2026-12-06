@@ -1,0 +1,6 @@
+{
+ "name": "AntennaMount",
+ "volume_mm3": 11817.42,
+ "volume_tolerance_pct": 1.0,
+ "expected_bodies": 1
+}

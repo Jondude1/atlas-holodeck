@@ -1,0 +1,20 @@
+{
+ "name": "BottomPlate",
+ "volume_mm3": 62119.86,
+ "volume_tolerance_pct": 1.0,
+ "expected_bodies": 1,
+ "holes": [
+  {
+   "axis": "z",
+   "count": 16,
+   "diameter_mm": 2.2,
+   "tolerance_mm": 0.35
+  },
+  {
+   "axis": "z",
+   "count": 4,
+   "diameter_mm": 9.0,
+   "tolerance_mm": 0.35
+  }
+ ]
+}

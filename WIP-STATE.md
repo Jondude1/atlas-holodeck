@@ -1,4 +1,87 @@
-# WIP-STATE — Atlas Holodeck (updated 2026-11-25 13:44 ET)
+# WIP-STATE — Atlas Holodeck (updated 2026-12-04 16:30 ET)
+
+## TV BRIDGE DEPLOYED TO NEXUS — DONE 2026-12-04 (Helios), one Jon-sudo step left
+- tools/jellyfin_bridge.py now runs on Nexus as systemd USER unit
+  `holodeck-jellyfin-bridge` (enabled, Linger=yes): code + secret cfg
+  (chmod 600, Nexus only, never in repo) in ~/jellyfin-bridge/, cache
+  ~/jellyfin-bridge/cache, binds 0.0.0.0:8791, reaches Jellyfin direct
+  at 100.67.98.121:8096 (Athena tailnet) — no proxy env. Nexus ffmpeg
+  has libtheora+libvorbis. No app or bridge code changed.
+- VERIFIED LIVE: /jf/health ok; libraries = Movies / Playlists /
+  TV Shows; Movies = 28 items; poster = real JPEG; a real movie
+  transcoded to ready and served video/ogg (OggS, theora) via the
+  tailnet route; bridge_smoke.py PASS (full contract vs real Jellyfin);
+  tv_test.gd PASS. The 15 s verification transcode was deleted from
+  the Nexus cache afterwards so no item is cache-poisoned.
+- BLOCKER (in-headset LAN only): Nexus ufw has NO 8791 rule — from
+  Athena, 192.168.4.51:8791 times out while :8765 answers 200 (8765 is
+  allowed from 192.168.4.0/22 + 100.64.0.0/10). Fix = Jon runs on Nexus:
+  sudo ufw allow from 192.168.4.0/22 to any port 8791 proto tcp
+  comment 'Holodeck Jellyfin bridge LAN' (plus the 100.64.0.0/10 twin
+  for travel). No passwordless sudo exists for the agent on Nexus.
+- tv_play_test.gd: its two real-time-rate checks FAIL in this sandbox
+  (playback advances ~0.39 s in 2 s under llvmpipe/dummy audio; decode,
+  texture 854x426, and state machine all fine). Not a deploy
+  regression — zero code changed; on-device playback remains the
+  headset check once the ufw rule lands.
+
+## HAND TRACKING PHASE 1 — BUILT + GATED 2026-12-04 (Helios, per BRIEF-hand-tracking.md)
+Jon's calls: controller-free hands, occlusion both ways, point-and-pinch teleport +
+physical walking, best achievable quality on Quest 2.
+- ENABLED: project settings hand_tracking + unobstructed/controller data sources +
+  hand_interaction_profile + meta aim/mesh/capsules; export preset
+  meta_xr_features/hand_tracking=1 (optional — controllers unaffected). No manifest
+  permission exists for hand tracking; the vendors plugin injects the uses-feature.
+- NEW app/tracked_hand.gd (TrackedHand, one per side, children of XROrigin3D, wired
+  in main.gd): active only while its XRHandTracker reports source UNOBSTRUCTED —
+  joins group "hand" then (bench-arm proximity poke free), stands down cleanly on
+  CONTROLLER/NOT_TRACKED (held pinch cancelled via end_grab/ptt_end/panel-up).
+  Pinch = thumb/index tip distance through the brief's knobs (JOINT_SMOOTH_TAU
+  0.045, PRESS 0.018 / RELEASE 0.028 hysteresis, DEBOUNCE 45 ms, GRAB_DEADZONE
+  0.012 radial remap while holding). Pinch dispatch mirrors hand.gd: right hand
+  teleport > panel press > parked-model bench select > measure pin > grab > PTT;
+  left hand grab > PTT. Panel drag = motion events with button mask (scroll rides
+  it). Tabletop tap ported (wrist joint). Palm-up hold 650 ms toggles chrome
+  (brief §5 default proposal — the only way to summon the panel controller-free).
+  buzz() = fingertip flash + Sfx tick (no silent dead feedback).
+- RENDER: OpenXRFbHandTrackingMesh per hand, opaque lit titanium (depth-writing —
+  occlusion both ways vs the depth_draw_never holograms), created lazily on first
+  activation. If the runtime mesh has no MeshInstance mesh after 45 active frames,
+  a merged joint-built ArrayMesh (26 joint spheres + bone boxes, 1 call/hand)
+  takes over permanently. UNOBSTRUCTED motion range set on activation.
+- LOCOMOTION: rig.gd gains can_stand/teleport_target/teleport_to (validation =
+  _free over AREAS/BLOCKS/PADS; slide-out ≤0.35 m with a 2 mm boundary nudge —
+  float-exact edge points can still test as inside) and head_blocked()
+  (height-aware: BLOCKS <0.98 m, PADS <1.86 m, so leaning over the table never
+  fades). NEW app/blink.gd: camera fade quad — teleport blink ~120 ms (origin
+  shifts at full black) + hold fade while the physical head is inside geometry.
+  Walking is never hard-blocked. Snap turn stays controller-only.
+- GATES: import 0 SCRIPT ERRORs. NEW tools/hand_tracking_test.gd PASS 32/32
+  (pinch machine vs synthetic distances incl. flicker rejection; proxies inert
+  headless; teleport cases: table refused, doorway/terrace land, edge slide;
+  head-fade height cases). Suites rig/props/interaction/responds/panel/tools/
+  explode PASS; solidify PASS standalone (33 s) after two contention failures
+  (engine abort in hud.gd backtrace + a world.json mid-write read race — the
+  documented solidify flake family, not this change; its log also carries the
+  pre-existing hud part_names-on-freed race). SUITPERF windowed: 85 draw calls /
+  150,422 prims / 3 lights — identical to baseline (proxies inert headless,
+  render nodes lazy). On device expect 87 resting (+2 hand meshes), 88 peak
+  with the teleport marker — inside the ≤90 law.
+- Capture shot-ht-room: room unchanged; hands CANNOT render without an XR
+  runtime — no capture can show them from the sandbox.
+- DEVICE-ONLY, still owed (Jon's headset): runtime/FB-mesh availability on his
+  Quest 2, joint fidelity + jitter in real light, pinch threshold feel, hand
+  size, controller pick-up/put-down source switching, teleport comfort + blink
+  timing, 90 Hz with skinned hands, PTT-by-pinch ergonomics, possible double
+  table-tap (hand.gd's position test also runs in hand mode — its node follows
+  the same aim pose). Quest system setting: hand tracking must be ON (and its
+  high-fidelity mode where offered) — the app cannot flip it.
+- APK: builds/AtlasHolodeck-v2.3.apk EXPORTED 2026-12-04 (97,238,517 B). All
+  gates verified on the artifact: _cl_ = --xr_mode_openxr ✓, libopenxr_loader.so
+  ✓, RECORD_AUDIO ✓, package com.jondude.holodeck ✓, signer SHA-256
+  d38ad989…e6e7 ✓ (installs over v2.2), and the manifest now declares the
+  oculus.software.handtracking uses-feature (the preset change, in the built
+  APK — not just the cfg). Awaiting Jon's on-device hand-tracking test.
 
 ## ITERATE ROUND 7 — P6 BUDGET RE-CHECK / STAND-DOWN: DONE 2026-11-25 (Helios)
 - No STOP file, no live lock, no foreign app/ changes at start.

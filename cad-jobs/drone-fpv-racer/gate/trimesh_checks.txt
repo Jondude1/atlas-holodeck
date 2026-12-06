@@ -1,0 +1,8 @@
+BottomPlate: watertight=True is_volume=True winding_consistent=True tris=221374 components=1 comp_volumes=[62119.55] vol=62119.55 (kernel 62119.86, delta -0.0005%) bbox=[185.56, 185.56, 5.0]
+TopPlate: watertight=True is_volume=True winding_consistent=True tris=82486 components=1 comp_volumes=[12416.67] vol=12416.67 (kernel 12417.77, delta -0.0089%) bbox=[50.0, 95.0, 3.0]
+CameraPlateL: watertight=True is_volume=True winding_consistent=True tris=15974 components=1 comp_volumes=[2292.11] vol=2292.11 (kernel 2291.94, delta +0.0073%) bbox=[23.0, 30.0, 15.0]
+CameraPlateR: watertight=True is_volume=True winding_consistent=True tris=15836 components=1 comp_volumes=[2292.11] vol=2292.11 (kernel 2291.94, delta +0.0073%) bbox=[23.0, 30.0, 15.0]
+AntennaMount: watertight=True is_volume=True winding_consistent=True tris=92044 components=1 comp_volumes=[11817.46] vol=11817.46 (kernel 11817.42, delta +0.0003%) bbox=[35.0, 38.04, 39.65]
+StandoffSet: watertight=True is_volume=True winding_consistent=True tris=198998 components=6 comp_volumes=[417.02, 417.02, 417.02, 417.02, 417.02, 417.02] vol=2502.13 (kernel 2503.46, delta -0.0530%) bbox=[43.5, 67.25, 25.0]
+MotorSet: watertight=True is_volume=True winding_consistent=True tris=169844 components=4 comp_volumes=[12621.06, 12621.05, 12621.06, 12621.05] vol=50484.22 (kernel 50496.47, delta -0.0243%) bbox=[183.56, 183.56, 32.0]
+PropSet: watertight=True is_volume=True winding_consistent=True tris=42638 components=4 comp_volumes=[3361.17, 3361.17, 3361.17, 3361.17] vol=13444.66 (kernel 13445.58, delta -0.0068%) bbox=[282.56, 171.56, 4.0]

@@ -1,0 +1,1 @@
+Read the brief at C:\Users\jon\mediastack\3d-work\builder-brain\jobs\fpv-drone\BRIEF.md and execute it fully per BUILDER.md. Model the parts in SolidCraft via the solidcraft MCP tools. Write all deliverables into jobs\fpv-drone and append the FEEDBACK entry. Report a summary when done.

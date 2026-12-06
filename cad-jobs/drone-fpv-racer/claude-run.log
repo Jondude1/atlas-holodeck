@@ -1,0 +1,41 @@
+I modelled all eight parts in SolidCraft and exported the STLs, but the job is **not deliverable**. The gate never ran and there is a design defect. I haven't verified any of the exported meshes.
+
+**What blocked it:** every `docker exec` was held for approval this non-interactive session can't give. That covers `verify_model.py`, the trimesh checks, the GLB and manifest build, and the renders. I didn't look for another way to run code in the container.
+
+**Missing as a result:** `model.glb`, `manifest.json`, the renders and the aesthetic-gate answer. I left out `manifest.json` rather than invent its measured checks. I wrote `finish_fpv.py` to do all of those steps in one go, but it has never been run, so expect to debug it.
+
+**Run it from outside:**
+```
+docker exec build123d python /work/builder-brain/jobs/fpv-drone/finish_fpv.py
+```
+Then read `gate/*.txt`, disposition any WARNs, and look at the renders.
+
+**What's built and measured by SolidCraft's kernel:**
+- **Dimensions:** wheelbase 220.0 mm, prop disc 127.0 mm, adjacent prop gap 28.56 mm, stack holes at ±15.25 mm.
+- **Spec features:** all present — the 16 × 16 M2 motor pattern, 30.5 mm stack holes, camera pivot and tilt arc, strap slots, antenna tube guides and XT60 cradle, with spec hole sizes. Chamfers are on the bed faces.
+- **Hand checks:** volume checks matched to under 0.01 %, and a wheelbase 200 mm test moved arms and motors correctly.
+- **Engine:** no build123d fallback was used and no spec feature was dropped.
+
+**Open defect:** the rear antenna tubes sit about 0.3 mm inside the swept prop disc at prop height. I found this by arithmetic, because the static props in the model miss by more than 8 mm. Don't fly or promote this mount until it's fixed.
+
+**Other deviations** (all listed in `GATE-REPORT.md`):
+- The bottom plate's top outline edge has no break. SolidCraft refused the fillet and chamfer across the 1 mm arm step.
+- The prop blades are flat bars and aren't tied to the wheelbase and prop-diameter parameters. My attempt to parametrise them flipped the sketch solver, so I reverted it.
+- The camera plates are L-brackets with a foot, and the XT60 slot is an open-top cradle.
+- No tolerance coupon was generated.
+- The job-spec steps were written after modelling, because the brief didn't include them.
+
+**SolidCraft findings:**
+- The default `file.save` crashed the server three times and lost the session each time. Saving with `cache:false, preview:false` is safe.
+- `solid.extrude` with `operation:join` silently fuses every body it touches.
+- One design with named bodies, `body.print_face` and `lay_on_print_faces` worked well for multi-part print orientation.
+
+Everything is in `jobs/fpv-drone/`. I appended the FEEDBACK entry to `FEEDBACK.md`.
+
+Files are in `jobs/fpv-drone/`:
+- `fpv-drone.sc`
+- `<Part>.stl` ×8 (print orientation for the five printable parts)
+- `assembled/<Part>.stl` ×8
+- `BUILD-NOTES.md`
+- `GATE-REPORT.md`
+- `finish_fpv.py`

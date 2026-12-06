@@ -1,0 +1,78 @@
+{
+ "name": "Fletcher 6DOF Arm",
+ "units": "in",
+ "true_dims_in": [
+  10.43,
+  4.33,
+  10.67
+ ],
+ "dims_note": "overall bounding box X length x Y depth x Z height, decimal inches; converted from the MacBook SolidCraft STEP export (assembly only, flat print layouts excluded); parts grouped by function for the exploded view",
+ "frame": "CAD Z-up, model sits on z=0 centred on x=y=0; GLB nodes are glTF Y-up metres (x, y, z)cad -> (x, z, -y)",
+ "parts": [
+  {
+   "name": "Base",
+   "dims_in": [
+    6.3,
+    4.33,
+    2.66
+   ]
+  },
+  {
+   "name": "ControlBox",
+   "dims_in": [
+    1.71,
+    2.44,
+    1.93
+   ]
+  },
+  {
+   "name": "Shoulder",
+   "dims_in": [
+    3.46,
+    3.31,
+    2.02
+   ]
+  },
+  {
+   "name": "UpperArm",
+   "dims_in": [
+    1.57,
+    2.44,
+    3.62
+   ]
+  },
+  {
+   "name": "Elbow",
+   "dims_in": [
+    1.18,
+    2.37,
+    3.54
+   ]
+  },
+  {
+   "name": "Forearm",
+   "dims_in": [
+    5.91,
+    2.52,
+    1.57
+   ]
+  },
+  {
+   "name": "Wrist",
+   "dims_in": [
+    1.57,
+    0.71,
+    1.21
+   ]
+  },
+  {
+   "name": "SensorHead",
+   "dims_in": [
+    1.85,
+    1.18,
+    1.62
+   ]
+  }
+ ],
+ "checks": "STEP solids grouped into 8 functional parts; GLB node names match manifest parts"
+}

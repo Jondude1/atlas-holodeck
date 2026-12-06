@@ -1,0 +1,16 @@
+=== verify_model v2: /work/builder-brain/jobs/fpv-drone/CameraPlateR.stl  (profile=functional)
+triangles: 15836   volume: 2292.11 mm3
+[PASS] watertight: True
+[PASS] volume-valid (is_volume): True
+[PASS] winding consistent: True
+[PASS] bodies: 1 (single solid)
+[PASS] bbox [23.0, 30.0, 15.0] mm within 230 mm preferred envelope
+[PASS] min wall estimate (1st-pct inward-ray chord): 2.53 mm (FAIL < 0.85, WARN < 1.26; ray hit fraction 1.00)
+[WARN] overhang >45deg from vertical (axis=z): 3.29% of surface area (67.82 mm2 of 2062.69 mm2, 706 faces; bed-contact excluded)
+[PASS] layer audit: no floating islands (75 layers @ 0.2 mm)
+[PASS] layer audit: worst unsupported span 0.0 mm <= 10.0 mm
+[PASS] layer audit: no sub-1.26 mm thin components
+[PASS] Gate C bodies: declared 1, measured 1.0 (delta 0.0, tol 0)
+[PASS] Gate C volume_pct: declared 2291.94, measured 2292.108 (delta 0.007, tol 1.0)
+VERDICT: WARN
+

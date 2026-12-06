@@ -1,0 +1,19 @@
+=== verify_model v2: /work/builder-brain/jobs/fpv-drone/BottomPlate.stl  (profile=functional)
+triangles: 221374   volume: 62119.55 mm3
+[PASS] watertight: True
+[PASS] volume-valid (is_volume): True
+[PASS] winding consistent: True
+[PASS] bodies: 1 (single solid)
+[PASS] bbox [185.56, 185.56, 5.0] mm within 230 mm preferred envelope
+[PASS] min wall estimate (1st-pct inward-ray chord): 2.73 mm (FAIL < 0.85, WARN < 1.26; ray hit fraction 1.00)
+[PASS] overhang >45deg from vertical (axis=z): 1.85% of surface area (621.85 mm2 of 33558.45 mm2, 10147 faces; bed-contact excluded)
+[PASS] layer audit: no floating islands (25 layers @ 0.2 mm)
+[PASS] layer audit: worst unsupported span 0.0 mm <= 10.0 mm
+[PASS] layer audit: no sub-1.26 mm thin components
+[PASS] Gate C bodies: declared 1, measured 1.0 (delta 0.0, tol 0)
+[PASS] Gate C volume_pct: declared 62119.86, measured 62119.55 (delta 0.0, tol 1.0)
+[PASS] Gate C hole_d2.2_z: declared 2.2, measured 2.29 (delta 0.09, tol 0.35)
+[FAIL] Gate C hole_d2.2_z_count: declared 16, measured 22.0 (delta 6.0, tol 0)
+[PASS] Gate C hole_d9.0_z: declared 9.0, measured 9.065 (delta 0.065, tol 0.35)
+VERDICT: FAIL
+

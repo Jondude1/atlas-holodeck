@@ -1,0 +1,6 @@
+{
+ "name": "CameraPlateL",
+ "volume_mm3": 2291.94,
+ "volume_tolerance_pct": 1.0,
+ "expected_bodies": 1
+}

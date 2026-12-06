@@ -1,0 +1,6 @@
+{
+ "name": "MotorSet",
+ "volume_mm3": 50496.47,
+ "volume_tolerance_pct": 1.0,
+ "expected_bodies": 4
+}
